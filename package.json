@@ -1,0 +1,104 @@
+{
+  "name": "dsh-go-usage-meter",
+  "version": "0.23.5",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "模型用量",
+      "en": "Usage meter"
+    },
+    "icon": "chart",
+    "capabilities": [
+      "micro"
+    ],
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "meter",
+          "icon": "chart",
+          "panel": "usage"
+        }
+      ],
+      "panels": [
+        {
+          "id": "usage",
+          "title": {
+            "zh": "模型用量",
+            "en": "Usage"
+          },
+          "icon": "chart",
+          "placement": [
+            "session.tab",
+            "features"
+          ],
+          "micro": "meterLive",
+          "presentation": "page"
+        }
+      ],
+      "turn.note": [
+        {
+          "id": "meterNote"
+        }
+      ],
+      "micro": [
+        {
+          "id": "meterLive"
+        }
+      ]
+    },
+    "minApp": "1.3.0"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "description": "Token usage, spend and provider balances for dsh-go: native strip, panel and turn note. Reads only local session records and balance APIs it is configured for.",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "package.json",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dsh-go",
+    "plugin",
+    "usage",
+    "tokens",
+    "cost",
+    "dsh-plugin",
+    "dsh-bundle"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUNG-FELIX/dsh-go-usage-meter.git"
+  },
+  "homepage": "https://github.com/YOUNG-FELIX/dsh-go-usage-meter",
+  "bugs": {
+    "url": "https://github.com/YOUNG-FELIX/dsh-go-usage-meter/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

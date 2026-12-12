@@ -1,8 +1,11 @@
 {
   "name": "dsh-go-usage-meter",
-  "version": "0.23.5",
+  "version": "0.23.7",
   "type": "module",
   "main": "lib/index.js",
+  "scripts": {
+    "test": "node scripts/smoke.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -69,8 +72,10 @@
   "description": "Token usage, spend and provider balances for dsh-go: native strip, panel and turn note. Reads only local session records and balance APIs it is configured for.",
   "files": [
     "lib",
+    "scripts",
     "cordis.patch.yml",
     "README.md",
+    "CHANGELOG.md",
     "package.json",
     "LICENSE"
   ],
@@ -100,5 +105,6 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "author": "young-felix"
 }

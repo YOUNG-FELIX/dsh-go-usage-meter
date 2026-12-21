@@ -18,7 +18,7 @@
 - **用量**：四家供应商各自一张细框卡片，点击展开账号明细；金额 / 积分 / 百分比按各家计费方式分别显示；底部是峰谷时段进度条
 - **花费**：金额与积分分列；今日 / 本月 / 累计；柱状图（最近 7 天，可切按月、左右翻月）；按模型分组、组内按供应商列出各自的钱或积分；本会话花费分金额 / 积分
 - **配置**：显示范围、排序、不可用项、胶囊档位，都是点一下即生效的分段切换
-- **添加供应商**：预设模板（DeepSeek / OpenRouter / 硅基流动 / 火山方舟 / 月之暗面 / 智谱 / 腾讯混元）或全部手填，可自定义余额接口
+- **添加供应商**：预设模板（DeepSeek / OpenRouter / 硅基流动 / 火山方舟 / 月之暗面 / 智谱）或全部手填，可自定义余额接口
 
 ## 数据来源（重要）
 
@@ -129,8 +129,9 @@ node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" ./dsh-go-usage-meter --l
 - **动态供应商数据**：`index.js` 的 `paint()` 额外 emit `v0*/v1*/v2*`（大号槽位）、
   `vendorsOthers`（折叠 list）、`m0*..m4*`（按模型），`panel.js` 视图与 defaults
   已配套。原四张账号明细卡保留，不破坏已验证的花费/账号逻辑。
-- 自检：`kit/bin/check.mjs . --load` 零错误零警告；12 个 lib 文件语法全通过；
-  单位分类 / 动态显示 / 账本校正均有离线单测。改 `lib/` 后需在 App「引擎」页
+- 自检：全部 lib 文件 `node --check` 语法通过；`npm test`（`scripts/smoke.mjs`，
+  离线、不打真实上游）覆盖：Trae 无数据不显示 0、金额三处口径一致、collector
+  多块 usage 聚合、未知币种不标 ¥、调试日志脱敏。改 `lib/` 后需在 App「引擎」页
   **重启引擎**生效。
 
 ## 已知限制
@@ -168,7 +169,7 @@ node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" ./dsh-go-usage-meter --l
 | --- | --- | --- |
 | 有哪些供应商 | `ctx.inject(['accountPool'])` → `listAllAccounts()`，退回读 `settings-legacy.yaml` / `channel-pack/state.json` | 账号池是 our-free-model 自己 provide 的，它知道所有登录过的频道账号；没账号的供应商自然不会出现 |
 | 余额是多少 | 宿主自己的 `credits.balances` RPC（trae/minimax/zcode/qoder/lobsterai/cline/loomy/raccoon/gemini/opencode 全部已实现） | 上游加一家供应商，这里自动就有，不用再写一段 HTTP |
-| 怎么调 RPC | 先进程内直取 `connection.fetchRoutes.get('/api/channel-pack').fetch(...)`；不行再回环 HTTP + 自签 `dsh-auth-*` cookie | 进程内那条路不做 peer 鉴权，零 cookie；HTTP 那条只作兜底 |
+| 怎么调 RPC | 只走进程内 `connection.fetchRoutes.get('/api/channel-pack').fetch(...)`；没有路由就不查 | 进程内那条路不做 peer 鉴权，零 cookie；HTTP 那条只作兜底 |
 | 显示名叫什么 | `llm.listProviders()`；问不到就用 provider id | 不再维护「id → 中文名」表 |
 | 单位（钱/积分/配额/token） | `unitOf()`：账号自带 `unit` → 读取器声明 `kind` → 形态推断 | 写死单位会把「余额只有一个总数」的 MiniMax 误判成 token、把 ZCode 免费号渲染成红色 0 |
 

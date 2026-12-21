@@ -1,8 +1,26 @@
 # dsh-go-usage-meter · 模型用量
 
-**作者：YOUNG-FELIX**
+**作者：YOUNG-FELIX** · [English](README.en.md)
 
-一个给 **dsh-go 手机 App 原生界面**用的本地插件：在输入框上方显示各家供应商的剩余额度胶囊，点开是完整的用量与花费面板。
+模型用量与花费插件，同时支持 **dsh-go 手机 App** 与 **DSH 桌面端**：在输入框上方显示各家供应商的剩余额度胶囊，点开是完整的用量与花费面板。
+
+## 截图
+
+用量面板（各供应商余额与今日用量）：
+
+![用量面板](assets/usage-panel.png)
+
+花费页（金额与积分、环状占比图）：
+
+![花费](assets/spend.png)
+
+日历热力图（按日查看用量明细）：
+
+![日历](assets/calendar.png)
+
+输入框上方胶囊条：
+
+![胶囊条](assets/strip.png)
 
 ---
 

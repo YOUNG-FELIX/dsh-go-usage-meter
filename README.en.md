@@ -8,19 +8,19 @@ A model usage and spend plugin for both the **dsh-go mobile app** and **DSH Desk
 
 Usage panel (provider balances and today's usage):
 
-![Usage panel](assets/usage-panel.png)
+![Usage panel](assets/usage-panel.svg)
 
 Spend page (money and credits, donut share chart):
 
-![Spend](assets/spend.png)
+![Spend](assets/spend.svg)
 
 Calendar heatmap (per-day usage detail):
 
-![Calendar](assets/calendar.png)
+![Calendar](assets/calendar.svg)
 
 Balance strip above the input box:
 
-![Strip](assets/strip.png)
+![Strip](assets/strip.svg)
 
 ## Features
 

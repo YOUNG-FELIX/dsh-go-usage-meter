@@ -8,19 +8,19 @@
 
 用量面板（各供应商余额与今日用量）：
 
-![用量面板](assets/usage-panel.png)
+![用量面板](assets/usage-panel.svg)
 
 花费页（金额与积分、环状占比图）：
 
-![花费](assets/spend.png)
+![花费](assets/spend.svg)
 
 日历热力图（按日查看用量明细）：
 
-![日历](assets/calendar.png)
+![日历](assets/calendar.svg)
 
 输入框上方胶囊条：
 
-![胶囊条](assets/strip.png)
+![胶囊条](assets/strip.svg)
 
 ---
 

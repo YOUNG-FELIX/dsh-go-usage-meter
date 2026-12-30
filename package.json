@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-usage-meter",
-  "version": "0.23.9",
+  "version": "0.24.1",
   "type": "module",
   "main": "lib/index.js",
   "scripts": {
@@ -20,7 +20,8 @@
     },
     "compatibility": {
       "dshReleases": {
-        "0.3.0-rc.1": "compatible"
+        "0.3.0-rc.1": "compatible",
+        "0.3.0-rc.2": "compatible"
       }
     }
   },
@@ -32,7 +33,8 @@
     },
     "icon": "chart",
     "capabilities": [
-      "micro"
+      "micro",
+      "hooks"
     ],
     "contributes": {
       "composer.strip": [
